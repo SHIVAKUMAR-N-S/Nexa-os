@@ -1,0 +1,161 @@
+/* 3D ROBOT STYLES */
+.aibot-container {
+    perspective: 1000px;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 30px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.aibot-head {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease-out;
+    animation: floatHead 3s ease-in-out infinite;
+}
+
+@keyframes floatHead {
+
+    0%,
+    100% {
+        transform: translateY(0) rotateX(0deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotateX(2deg);
+    }
+}
+
+.face {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: rgba(13, 17, 23, 0.9);
+    border: 2px solid var(--accent-color);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backface-visibility: hidden;
+    /* Or visible for transparency */
+}
+
+/* Cube Faces */
+.front {
+    transform: translateZ(50px);
+}
+
+.back {
+    transform: rotateY(180deg) translateZ(50px);
+}
+
+.left-ear {
+    width: 100px;
+    height: 100px;
+    transform: rotateY(-90deg) translateZ(50px);
+    border-color: var(--primary-color);
+}
+
+.right-ear {
+    width: 100px;
+    height: 100px;
+    transform: rotateY(90deg) translateZ(50px);
+    border-color: var(--primary-color);
+}
+
+.top {
+    width: 100px;
+    height: 100px;
+    transform: rotateX(90deg) translateZ(50px);
+    background: rgba(6, 182, 212, 0.2);
+}
+
+.bottom {
+    width: 100px;
+    height: 100px;
+    transform: rotateX(-90deg) translateZ(50px);
+}
+
+/* Eyes */
+.eye {
+    width: 25px;
+    height: 10px;
+    background: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color);
+    margin: 0 10px;
+    transition: all 0.3s;
+    animation: blink 4s infinite, scan 2s linear infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    90%,
+    100% {
+        height: 10px;
+    }
+
+    95% {
+        height: 1px;
+    }
+}
+
+@keyframes scan {
+    0% {
+        box-shadow: 0 0 10px var(--accent-color);
+    }
+
+    50% {
+        box-shadow: 0 0 25px var(--accent-color);
+    }
+
+    100% {
+        box-shadow: 0 0 10px var(--accent-color);
+    }
+}
+
+/* Antennas */
+.antenna {
+    position: absolute;
+    top: -30px;
+    width: 4px;
+    height: 30px;
+    background: var(--primary-color);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.antenna::after {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: -6px;
+    width: 16px;
+    height: 16px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--accent-color);
+    animation: pulseAntenna 1.5s infinite;
+}
+
+@keyframes pulseAntenna {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+}

@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Premium Access - Nexa{% endblock %}
+
+{% block extra_css %}
+<style>
+    .plans-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        width: 100%;
+        max-width: 1000px;
+        margin-top: 40px;
+    }
+
+    .plan-card {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 40px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .plan-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--primary-color);
+        box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+    }
+
+    .plan-card.popular {
+        border-color: var(--accent-color);
+        box-shadow: 0 0 30px rgba(6, 182, 212, 0.15);
+    }
+
+    .popular-badge {
+        position: absolute;
+        top: 20px;
+        right: -35px;
+        background: var(--accent-color);
+        color: black;
+        padding: 5px 40px;
+        transform: rotate(45deg);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .plan-price {
+        font-size: 3rem;
+        font-weight: 800;
+        margin: 20px 0;
+        color: white;
+    }
+
+    .plan-price span {
+        font-size: 1rem;
+        color: #94a3b8;
+    }
+
+    .plan-features {
+        list-style: none;
+        padding: 0;
+        margin: 30px 0;
+        text-align: left;
+        width: 100%;
+    }
+
+    .plan-features li {
+        margin-bottom: 12px;
+        color: #cbd5e1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .plan-features svg {
+        color: var(--accent-color);
+        flex-shrink: 0;
+    }
+
+    .plan-btn {
+        width: 100%;
+        margin-top: auto;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="centered-layout" style="flex-direction: column;">
+    <div style="text-align: center; margin-bottom: 20px;">
+        <h1 style="font-size: 3rem; margin-bottom: 10px;">UPGRADE TO PREMIUM</h1>
+        <p style="color: #94a3b8; font-size: 1.1rem; max-width: 600px;">Unlock the full power of Nexa Life OS with
+            real-time analytics, automated health tracking, and career intelligence.</p>
+    </div>
+
+    <div class="plans-grid">
+        <!-- Monthly Plan -->
+        <div class="plan-card">
+            <h3>MONTHLY PASS</h3>
+            <div class="plan-price">$29<span>/month</span></div>
+            <ul class="plan-features">
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg> AI Health Analytics</li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg> Finance Forecasting</li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg> Standard Support</li>
+            </ul>
+            <form method="post" style="width: 100%;">
+                {% csrf_token %}
+                <input type="hidden" name="plan" value="MONTHLY">
+                <button type="submit" class="plan-btn">Choose Monthly</button>
+            </form>
+        </div>
+
+        <!-- Yearly Plan -->
+        <div class="plan-card popular">
+            <div class="popular-badge">BEST VALUE</div>
+            <h3>YEARLY ACCESS</h3>
+            <div class="plan-price">$249<span>/year</span></div>
+            <p style="color: var(--accent-color); font-size: 0.9rem; margin-top: -15px;">Save $99 annually</p>
+            <ul class="plan-features">
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg> Everything in Monthly</li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg> Career Milestone Tracker</li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg> Priority Neural Support</li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg> Early Beta Access</li>
+            </ul>
+            <form method="post" style="width: 100%;">
+                {% csrf_token %}
+                <input type="hidden" name="plan" value="YEARLY">
+                <button type="submit" class="plan-btn"
+                    style="background: linear-gradient(135deg, var(--accent-color), var(--primary-color));">Unlock
+                    Yearly</button>
+            </form>
+        </div>
+    </div>
+
+    <div style="margin-top: 40px;">
+        <a href="{% url 'home' %}" style="color: #94a3b8; text-decoration: none;">Continue with Free Dashboard</a>
+    </div>
+</div>
+{% endblock %}

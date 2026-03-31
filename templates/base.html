@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Nexa Life OS{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body {% block body_attrs %}{% endblock %}>
+    <!-- Global Messages -->
+    {% if messages %}
+    <div
+        style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 10001; width: 100%; max-width: 500px; padding: 0 20px;">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}"
+            style="margin-bottom: 10px; padding: 15px; border-radius: 12px; border: 1px solid currentColor; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); display: flex; align-items: center; gap: 10px; animation: slideDown 0.3s ease-out;">
+            {% if message.tags == 'success' %}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span style="color: #4ade80;">{{ message }}</span>
+            {% elif message.tags == 'error' %}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.5">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span style="color: #f87171;">{{ message }}</span>
+            {% else %}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.5">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span style="color: #60a5fa;">{{ message }}</span>
+            {% endif %}
+            <button onclick="this.parentElement.remove()"
+                style="margin-left: auto; background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 1.2rem;">&times;</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+    <!-- Loader Overlay -->
+    <div class="loader-overlay" id="global-loader">
+        <div class="loader-container">
+            <svg class="loader-ring" viewBox="0 0 100 100">
+                <defs>
+                    <linearGradient id="loader-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#FFD700" /> <!-- Gold/Yellow -->
+                        <stop offset="100%" style="stop-color:#FFA500" /> <!-- Orange-ish -->
+                    </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="45" stroke="url(#loader-grad)" />
+            </svg>
+            <div class="loader-text-center">LOADING</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('submit', function (e) {
+            const loader = document.getElementById('global-loader');
+            // Only show loader if the form being submitted is valid (simple check)
+            // or just always show for UX feedback on server request
+            if (e.target.checkValidity()) {
+                loader.style.display = 'flex';
+            }
+        });
+    </script>
+</body>
+
+</html>

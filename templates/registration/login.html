@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - Nexa{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login_ai.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="centered-layout">
+    <div class="glass-container">
+        <div class="logo-area">
+            <!-- 3D Robot Head -->
+            <div class="aibot-container">
+                <div class="aibot-head">
+                    <div class="antenna"></div>
+                    <div class="face front">
+                        <div class="eye left"></div>
+                        <div class="eye right"></div>
+                    </div>
+                    <div class="face back"></div>
+                    <div class="face left-ear"></div>
+                    <div class="face right-ear"></div>
+                    <div class="face top"></div>
+                    <div class="face bottom"></div>
+                </div>
+            </div>
+
+            <h1>NEXA</h1>
+            <span class="brand-subtitle">LIFE OS</span>
+            <p style="color: #e0f2fe; font-size: 0.95rem;">System Access</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+
+            <div class="form-group">
+                <input type="text" name="username" placeholder="Username" required autofocus>
+            </div>
+            <div class="form-group">
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+            <button type="submit">Sign In</button>
+        </form>
+
+        <div class="links">
+            <a href="{% url 'signup' %}">Don't have an account? Sign Up</a>
+            <br>
+            <a href="{% url 'forgot_password' %}" style="font-size: 0.85rem; color: #cbd5e1; margin-top: 5px;">Forgot
+                Credentials?</a>
+        </div>
+        <script src="{% static 'js/login_ai.js' %}"></script>
+        {% endblock %}

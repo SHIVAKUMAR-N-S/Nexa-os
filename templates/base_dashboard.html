@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body_attrs %}class="dashboard-mode"{% endblock %}
+
+{% block content %}
+<div class="dashboard-container" id="dashboard-container">
+    {% include 'includes/sidebar.html' %}
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="header-bar">
+            <div class="page-title">{% block dashboard_title %}Dashboard{% endblock %}</div>
+            <div style="font-size: 0.9rem; color: #94a3b8;">{{ now|date:"l, F j, Y" }}</div>
+        </div>
+
+        {% block dashboard_content %}
+        {% endblock %}
+    </main>
+</div>
+
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}
